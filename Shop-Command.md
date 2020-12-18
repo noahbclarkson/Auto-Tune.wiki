@@ -6,6 +6,8 @@ The _/shop_ command opens up the in-game GUI shop to the sections panel. Clickin
 
 You can also use _/shop shop-section_ to enter a specific shop section quickly.
 
+![Shop Example](https://github.com/Unprotesting/Auto-Tune/blob/1.16.4/.github/ShopDisplay.gif)
+
 ## Configuration
 
 Almost all of the configuration for the shop is located in the shops.yml file. 

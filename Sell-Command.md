@@ -1,4 +1,4 @@
-# Shop-Command
+# Sell-Command
 
 ## Overview
 

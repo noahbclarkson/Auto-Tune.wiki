@@ -1,48 +1,53 @@
 ## List of Permissions
 
  - at.help:
-    description: Displays Auto-Tune help information
-    default: true
+
+    Displays Auto-Tune help information
 
  - at.shop:
-    description: Open the GUI shop
-    default: true
+
+    Open the GUI shop
 
  - at.sell:
-    description: Open the sell GUI
-    default: true
+
+    Open the sell GUI
 
  - at.autosell:
-    description: Open the Auto-Sell GUI and Auto-Sell
-    default: true
+
+    Open the Auto-Sell GUI and Auto-Sell
 
  - at.loan:
-    description: Loan money from the bank
-    default: true
+
+    Loan money from the bank
 
  - at.increase:
-    description: Increase price of an item
+
+    Increase price of an item
 
  - at.decrease:
-    description: Decrease price of an item
+
+    Decrease price of an item
 
  - at.remove:
-    description: Remove an item from the data.db map
+
+    Remove an item from the data.db map
 
  - at.gdp:
-    description: View GDP info
-    default: true
+
+    View GDP info
 
  - at.gdp.reset:
-    description: Reset GDP to 0
+
+    Reset GDP to 0
 
  - at.atconfig:
-    description: View and change plugin config settings
+
+    View and change plugin config settings
 
  - at.tutorial:
-    description: Allow players to view tutorial messages
-    default: true
+
+    Allow players to view tutorial messages
 
  - at.buy:
-    description: Allow players to purchase custom items
-    default: true
+
+    Allow players to purchase custom items

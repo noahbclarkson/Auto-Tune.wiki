@@ -52,6 +52,6 @@
 
     Allow players to purchase custom items
 
-- at.buy:
+- at.update:
 
     Admin command to forcibly update prices

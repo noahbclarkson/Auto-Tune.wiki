@@ -1,5 +1,3 @@
-#   Configuration
-
 The config.yml file is where Auto-Tune can be configured.
 
 ##  General Settings

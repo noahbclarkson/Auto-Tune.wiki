@@ -1,5 +1,3 @@
-# List of Permissions
-
 ### - `at.autosell:`
 
     Open the auto-sell GUI and use automatic selling.

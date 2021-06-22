@@ -16,7 +16,7 @@ Configuration options for this are available in [Configuration](https://github.c
 
 #### `GDP`
 
-GDP is the average price for a each 'transaction' added together, where a transaction is the `average buy/sell price * the value`.
+GDP is the average price for a each 'transaction' added together, where a transaction is the `average buy/sell price * amount`.
 
 Each buy/sell adds `(1/2)(price*amount)` to the global GDP.
 

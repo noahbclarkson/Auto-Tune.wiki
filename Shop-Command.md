@@ -1,5 +1,3 @@
-# Shop-Command
-
 ## Overview
 
 The `/shop` command opens up the in-game GUI shop to the sections panel. Clicking on a section opens up another GUI with the items in that section. Here you can view item prices and changes in item prices. Clicking on an item again opens a panel for buying/selling items. Click on a stack of items to buy/sell them!

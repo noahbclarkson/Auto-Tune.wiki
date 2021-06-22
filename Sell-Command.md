@@ -1,5 +1,3 @@
-# Sell-Command
-
 ## Overview
 
 The `/sell` command is similar to the `/shop` command but specifically for selling items. It allows for a quick way for players to sell specific items by creating a panel where items that players want to sell can be placed. 

@@ -1,5 +1,3 @@
-##  Overview
-
 The shops.yml file is where the shops within the shop GUI ([/shop](https://github.com/Unprotesting/Auto-Tune/wiki/Shop-Command)) can be configured. There are two sections to configure: the 'shops' sections and the 'sections' section. More info is below. 
 
 The shops.yml file is also where you can add new items and define starting prices.

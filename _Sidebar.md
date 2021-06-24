@@ -3,7 +3,10 @@
 # [Permissions](https://github.com/Unprotesting/Auto-Tune/wiki/Permissions)
 
 # [Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Configuration)
+
 # [Shop-Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Shop-Configuration)
+
+# [Message-Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Message-Configuration)
 
 ### `Commands:`
 - ### [Autosell-Command](https://github.com/Unprotesting/Auto-Tune/wiki/Autosell-Command)

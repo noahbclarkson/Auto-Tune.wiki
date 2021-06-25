@@ -6,6 +6,12 @@ These are Auto-Tune's permssions.
 
     default: true
 
+### - `at.admin:`
+
+    Access to all commands/permissions and `/at`.
+
+    default: false
+
 ### - `at.gdp:`
 
     View GDP and other server info.

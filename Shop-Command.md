@@ -6,7 +6,7 @@ You can also use `/shop <shop-section>` to enter a specific shop section quickly
 
 This commands permission node is `at.shop`.
 
-![Shop Example](https://github.com/Unprotesting/Auto-Tune/blob/1.16.4/.github/ShopDisplay.gif)
+![Shop Example](https://github.com/Unprotesting/Auto-Tune/blob/master/.github/ShopDisplay.gif)
 
 ## Configuration
 

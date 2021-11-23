@@ -6,7 +6,30 @@ At the start of the `messages.yml` file you will find a number of configuration 
 
 ### ```Colour Codes```
 
-Colour codes can be used in a number of places in Auto-Tune's messages. For a list of colour codes use [this website](https://minecraftitemids.com/color-codes). You can customise the colours of the messages to your liking by applying the colour codes before all text you want to be set to that colour.
+Colour codes can be used in a number of places in Auto-Tune's messages. 
+```
+Dark Red: &4
+Red: &c
+Gold: &6
+Yellow: &e
+Dark Green: &2
+Green: &a
+Dark Aqua: &3
+Aqua: &b
+Dark Blue: &1
+Blue: &9
+Light Purple: &d
+Dark Purple: &5
+White: &f
+Gray: &7
+Dark Gray: &8
+Black: &0
+Bold: &l
+Italics: &o
+Underline: &n
+Strikethrough: &m
+```
+You can customise the colours of the messages to your liking by applying the colour codes before all text you want to be set to that colour.
 
 ### ```Local Placeholders```
 

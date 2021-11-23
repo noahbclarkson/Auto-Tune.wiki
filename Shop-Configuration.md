@@ -25,17 +25,19 @@ sections:
     background: 'GRAY_STAINED_GLASS_PANE'
     position: 10
     back-menu-button-enabled: true
+    display-name: '&6Natural Resources'
   'Blocks':
     block: 'STONE'
     position: 12
     background: 'GRAY_STAINED_GLASS_PANE'
     back-menu-button-enabled: true
+    display-name: '&6Blocks'
   'Food':
     block: 'COOKED_BEEF'
     position: 14
 ...
 ```
-There are four configuration options that need to be set for each section.
+There are five configuration options that need to be set for each section.
 
 #### ```block: <String>```
 
@@ -92,7 +94,7 @@ This is useful for creators that want to hide certain sections or only access th
 
 This can be set to either 'true' or 'false'.
 
-To finish our section we will set this option to true so users can go back to the main menu:
+We will set this option to true so users can go back to the main menu:
 ```
 sections:
     'New-Section':
@@ -101,6 +103,26 @@ sections:
         background: 'DIRT'
         back-menu-button-enabled: true
 ```
+
+#### ```display-name: <String>```
+
+The 'display-name' option defines the text that will be displayed in shops for that section.
+
+This is formatted the same as the 'block' option except colour codes can be used here.
+
+For more info view the [Messages Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Message-Configuration) wiki page.
+
+To finish we will format this section to show "Custom Section" in gold:
+```
+sections:
+    'New-Section':
+        block: 'DIAMOND'
+        position: 10
+        background: 'DIRT'
+        back-menu-button-enabled: true
+        display-name: '&6Custom Section'
+```
+
 ##  Shop configuration
 
 This is located under the 'shops' configuration section in the shops.yml file.
@@ -135,7 +157,7 @@ shops:
     price: 20.00
 ...
 ```
-There are four configuration options that need to be set for each section and an additional four optional options.
+There are four configuration options that need to be set for each section and an additional five optional options.
 
 #### ```price: <Double>```
 
@@ -155,7 +177,7 @@ shops:
 
 The 'max-buy' and 'max-sell' options define the maximum buys and sells allocated to each player for this item in a given time period (see [Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Configuration)).
 
-Auto-Tune allows users to define custom max-buy and max-sell options for each item to reduce expoloitability at low player counts.
+Auto-Tune allows users to define custom max-buy and max-sell options for each item to reduce exploitability at low player counts.
 
 Setting your max-buy and max-sell values are more important than they might seem. Low values can lead to players getting fed up with the economy system and high level players are forced to trade with other players to sell large amounts of items. On the other hand, high values can lead to exploitation, player can suddenly sell all their items at once, causing the price to tank and then use the low price to buy all the items back making a profit. By setting your max-buy and max-sell settings to suitable values players are forced to sell over time-periods, allowing time for user to push the price in the other direction.
 
@@ -243,7 +265,29 @@ shops:
         min-volatility: 1.00
 ```
 
-The order of configuration options does not matter but the formatting of strings such as 'New-Section' does.
+#### ```display-name: <String> (Optional)```
+
+The 'display-name' option defines custom text to be displayed for that item in its sale/purchase across the plugin.
+
+It is formatted the same as the 'display-name' for Sections as shown above.
+
+We can set an item to be displayed in gold with better formatting:
+```
+shops:
+    DIAMOND:
+        price: 100.0
+        max-buy: 32
+        max-sell: 64
+        section: 'New-Section'
+        locked: true
+        sell-difference: 0.0
+        max-volatility: 5.00
+        min-volatility: 1.00
+        display-name: '&6Diamond'
+```
+
+
+The order of configuration options does not matter.
 
 ##  Global Shop Configuration
 

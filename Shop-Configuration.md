@@ -292,9 +292,9 @@ The 'collect-first-setting' options defines a custom collect first setting for a
 
 There are three options:
 
-```NONE```: This setting will not change anything
-```SERVER_WIDE```: At least one player on the server must have collected this item for it to be bought.
-```EACH_PLAYER```: Each player must collect that item to sell it.
+- ```NONE```: This setting will not change anything
+- ```SERVER_WIDE```: At least one player on the server must have collected this item for it to be bought.
+- ```EACH_PLAYER```: Each player must collect that item to sell it.
 
 This setting is useful as it limits buying until the economy has sufficient means of supplying that item.
 

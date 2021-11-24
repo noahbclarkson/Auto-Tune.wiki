@@ -286,6 +286,36 @@ shops:
         display-name: '&6Diamond'
 ```
 
+#### ```collect-first-setting: <String> (Optional)```
+
+The 'collect-first-setting' options defines a custom collect first setting for an item in the shop.
+
+There are three options:
+
+```NONE```: This setting will not change anything
+```SERVER_WIDE```: At least one player on the server must have collected this item for it to be bought.
+```EACH_PLAYER```: Each player must collect that item to sell it.
+
+This setting is useful as it limits buying until the economy has sufficient means of supplying that item.
+
+Without this setting rare items may increase in price drastically at the start of a server.
+
+We can set an item to require each player to collect it before buying:
+```
+shops:
+    DIAMOND:
+        price: 100.0
+        max-buy: 32
+        max-sell: 64
+        section: 'New-Section'
+        locked: true
+        sell-difference: 0.0
+        max-volatility: 5.00
+        min-volatility: 1.00
+        display-name: '&6Diamond'
+        collect-first-setting: 'EACH_PLAYER'
+```
+
 
 The order of configuration options does not matter.
 

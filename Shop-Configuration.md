@@ -57,7 +57,7 @@ sections:
 
 The 'position' option defines the position in the main menu, shop GUI that this section should be displayed.
 
-This is counted from 0, from left to right. Therfore, to put an item in the top-left slot you can use ```position: 0```.
+This is counted from 0, from left to right. Therefore, to put an item in the top-left slot you can use ```position: 0```.
 
 For an item to be displayed in the second slot on the second line we would use ```position: 10``` as this is the 11th slot.
 
@@ -165,7 +165,7 @@ The 'price' option defines the base price for this item.
 
 As Auto-Tune automatically adjusts prices, after starting the server this value will not affect anything.
 
-Despite Auto-Tune being a system for adjusting prices to the market, shop prices should be adjusted with caution. Vastly differnent prices can negatively effect the servers economy and lead to exploitation. Try to avoid direct exploits, such as sticks being more expensive than wood. As they can lead to massive price 'swings' and are a leading cause of server economies crashing. However, inaccuracies in initial pricing are normal and should even out as the server progresses.
+Despite Auto-Tune being a system for adjusting prices to the market, shop prices should be adjusted with caution. Vastly different prices can negatively effect the servers economy and lead to exploitation. Try to avoid direct exploits, such as sticks being more expensive than wood. As they can lead to massive price 'swings' and are a leading cause of server economies crashing. However, inaccuracies in initial pricing are normal and should even out as the server progresses.
 
 For example, to set a base-price of 100 for our diamond:
 ```
@@ -177,7 +177,7 @@ shops:
 
 The 'max-buy' and 'max-sell' options define the maximum buys and sells allocated to each player for this item in a given time period (see [Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Configuration)).
 
-Auto-Tune allows users to define custom max-buy and max-sell options for each item to reduce exploitability at low player counts.
+Auto-Tune allows users to define custom max-buy and max-sell options for each item to reduce exploit-ability at low player counts.
 
 Setting your max-buy and max-sell values are more important than they might seem. Low values can lead to players getting fed up with the economy system and high level players are forced to trade with other players to sell large amounts of items. On the other hand, high values can lead to exploitation, player can suddenly sell all their items at once, causing the price to tank and then use the low price to buy all the items back making a profit. By setting your max-buy and max-sell settings to suitable values players are forced to sell over time-periods, allowing time for user to push the price in the other direction.
 
@@ -214,7 +214,7 @@ If this option is set to true, the selected shop will not have its item-price ch
 
 This can be set to either 'true' or 'false'.
 
-Locking items is not recommened.
+Locking items is not recommended.
 
 We can lock the prices of Diamonds using this configuration option:
 ```
@@ -229,7 +229,7 @@ shops:
 
 #### ```sell-difference: <Double> (Optional)```
 
-The 'sell-difference' option defines a custom sell price differnence as opposed to the default defined in [Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Configuration).
+The 'sell-difference' option defines a custom sell price difference as opposed to the default defined in [Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Configuration).
 
 Changing this option will define a different percentage difference in buy and sell prices than the default.
 
@@ -247,9 +247,9 @@ shops:
 
 #### ```max-volatility: <Double> | min-volatility: <Double> (Optional)```
 
-The 'max-volatility' and 'min-volatility' option defines custom maximum and minimum volatilities for this shop as opposed to the default defined in [Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Configuration).
+The 'max-volatility' and 'min-volatility' option defines a custom maximum and minimum volatility for this shop as opposed to the default defined in [Configuration](https://github.com/Unprotesting/Auto-Tune/wiki/Configuration).
 
-Changing this option will define a maximum and minimum volatilities for Auto-Tune's algorithm than the default.
+Changing this option will define a maximum and minimum volatility for Auto-Tune's algorithm other than the default.
 
 We can set an item to have a high maximum and minimum volatility below:
 ```

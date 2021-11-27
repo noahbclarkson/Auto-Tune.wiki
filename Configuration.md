@@ -4,7 +4,9 @@ The config.yml file is where Auto-Tune can be configured.
 
 #### ```api-key: <String>```
 
-API key given on signup.
+API key given on sign-up.
+
+Default: ```'xyz'```
 
 You can get one by opening a ticket on the discord: | [![Discord](https://img.shields.io/discord/748222485975269508.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/bNVVPe5) |
 
@@ -16,6 +18,8 @@ This is cAsE-sEnSiTiVe.
 
 The email used when signing up for an Auto-Tune API key.
 
+Default: ```'xyz@gmail.com'```
+
 You can get one by opening a ticket on the discord: | [![Discord](https://img.shields.io/discord/748222485975269508.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/bNVVPe5) |
 
 This option must be set before anything or the plugin will not work.
@@ -26,29 +30,37 @@ This is cAsE-sEnSiTiVe.
 
 Enable or disable the integrated web-server. 
 
+Default: ```true```
+
 The integrated web server allows players to access historical item prices and other data through [/trade](https://github.com/Unprotesting/Auto-Tune/wiki/Trade-Command).
 
 There are two web-pages that run off of your own server; 'trade' and 'trade-short'
 
 The 'trade' web-page is located at ```https://<your-server-ip>:<port>/trade.html```. This shows item prices from the server starting.
 
-The 'trade-short' web-page is located at ```https://<your-server-ip>:<port>/trade-short.html```. This shows item prices from the server for the last 24 hours of active time-periods (by default) but is configurable using the 'maximum-short-trade-length' option below.
+The 'trade-short' web-page is located at ```https://<your-server-ip>:<port>/trade-short.html```. This shows item prices from the server for the last maximum-short-trade-length (below) active time-periods and is configurable using the 'maximum-short-trade-length' option below.
 
-The files for this server is located at ```plugins/Auto-Tune/web/``` if you would like to change them feel free too.
+The files for this local server is located at ```plugins/Auto-Tune/web/``` if you would like to change them feel free too.
+The files for this local server are ```trade.html``` and ```trade-short.html```, the ```trade.csv``` and 
+```trade-short.csv``` files are also located in this folder. They are updated periodically by the plugin with new pricing data.
 
 #### ```port: <Integer>```
 
 Port for integrated Web Server (If enabled).
 
+Default: ```8123```
+
 This shouldn't need to be changed unless it conflicts with one of your existing ports or your server-hosting service has allocated you a certain port.
 
-If your using a server-hosting service you may need to 'create' a port in your servers panel.
+If your using a server-hosting service you may need to 'create' a port in your servers panel and add that port here.
 
 #### ```maximum-short-trade-length: <Integer>```
 
 The maximum length in data points that the trade-short.html will show (this doesn't affect data).
 
-For example, when the time-period is set to 10, 144 is a full day/24 hours.
+Default: ```50```
+
+For example, when the time-period is set to 30, 48 is a full day/24 hours.
 
 Change this option if you want to see a different amount of data points in the trade-short.html web-server.
 
@@ -58,6 +70,8 @@ You may want to change this if you change the 'time-period' option.
 
 Time Period in minutes
 
+Default: ```30```
+
 This is the update rate for the Auto-Tune algorithm in minutes.
 
 This is one of the most important values for determining the success of the economy. The value should be calculated taking in to account a number of factors:
@@ -66,7 +80,7 @@ This is one of the most important values for determining the success of the econ
     - Amount of items in shop. (Set time-period higher if there are a lot of items in the shop).
     - General engagement with the shop/economy (Set time-period higher if there is not much engagement)
 
-Not only does choosing a higher time period make historical prices better to read it also limits exploitability; if the price updates once an hour instead of once every minute. Players mass selling/buying items can't impact the economy as easily as there is more time for other players to react and push the price in the other direction.
+Not only does choosing a higher time period make historical prices better to read it also limits exploit-ability; if the price updates once an hour instead of once every minute. Players mass selling/buying items can't impact the economy as easily as there is more time for other players to react and push the price in the other direction.
 
 If you have a private server with only a couple of players on at a time this should be set very high.
 
@@ -79,7 +93,7 @@ Here are some examples of good choices for time-periods based on a servers speci
     - Minimum-Volatility: 0.05
     - Amount of items in shop: 100
 
-    Suitable time-period setting: 3-5
+    Suitable time-period setting: 5-10
 
 - ##### Server 2
 
@@ -88,7 +102,7 @@ Here are some examples of good choices for time-periods based on a servers speci
     - Minimum-Volatility: 0.025
     - Amount of items in shop: 125
 
-    Suitable time-period setting: 30-45
+    Suitable time-period setting: 35-50
 
 - ##### Server 3
 
@@ -97,7 +111,7 @@ Here are some examples of good choices for time-periods based on a servers speci
     - Minimum-Volatility: 0.025
     - Amount of items in shop: 25
 
-    Suitable time-period setting: 15-20
+    Suitable time-period setting: 20-25
 
 - ##### Server 4
 
@@ -106,11 +120,21 @@ Here are some examples of good choices for time-periods based on a servers speci
     - Minimum-Volatility: 0.1
     - Amount of items in shop: 75
 
-    Suitable time-period setting: 30-40
+    Suitable time-period setting: 30-45
+
+#### ```menu-title: <String>```
+
+The GUI Shop Menu title
+
+Default: ```'Shop'```
+
+Change this if you want a different title for your shop.
 
 #### ```background: <String>```
 
 GUI Shop Menu background
+
+Default: ```'BLACK_STAINED_GLASS_PANE'```
 
 The type of item that is displayed in the background when running the [ShopCommand](https://github.com/Unprotesting/Auto-Tune/wiki/Shop-Command)
 
@@ -120,43 +144,51 @@ Items use the [Spigot Material Format](https://hub.spigotmc.org/javadocs/spigot/
 
 How often auto-sell updates in ticks.
 
+Default: ```10```
+
 To disable auto-selling remove players permission ```at.autosell```.
 
 Setting this too low can lag your server but setting this too high can look weird.
 
-A setting of anywhere between 10-30 should be fine.
+A setting of anywhere between 5-25 should be fine.
 
 #### ```auto-sell-profit-update-period: <Integer>```
 
 How often auto-sell profits update in ticks.
 
+Default: ```600```
+
 To disable auto-selling remove players permission ```at.autosell```.
 
-Setting this too low will remined players of the money they have recieved by autoselling too often but setting this too high won't remind player about their autoselling enough.
+Setting this too low will remind players of the money they have received by auto-selling too often but setting this too high won't remind player about their auto-selling enough.
 
-A setting of anywhere between 1000-2000 should be fine.
+A setting of anywhere between 500-2000 should be fine.
 
 #### ```number-format: <String>```
 
 Global number format.
 
+Default: ```'###,###,###,###,##0.00'```
+
 Defines the way values such as prices are formatted for players.
 
-To add more zeros simply set this to something like ```###,###,###,##0.00000```.
+To add more zeros simply set this to something like ```'###,###,###,###,##0.0000'```.
 
 '0's mean that place will either be a number or a zero.
 
 '#'s mean that place will either be number or empty.
 
-For example with a number format of ```###,###,###,##0.00``` '123456.789' will be formatted to '123,456.78'.
+For example with a number format of ```###,###,###,##0.00``` '123456.789' will be formatted to '123,456.79'.
 
 #### ```enable-enchantments: <Boolean>```
 
 Enable Enchantments
 
+Default: ```true```
+
 Choose whether to disable enchantments.
 
-Smaller servers should do this as enchantments have low liquidity and thefore can be exploited on small servers.
+Smaller servers should do this as enchantments have low liquidity and therefore can be exploited on small servers.
 
 ##  Pricing Model Settings
 
@@ -164,11 +196,13 @@ Smaller servers should do this as enchantments have low liquidity and thefore ca
 
 The default percentage difference in sell price to buy price.
 
+Default: ```10.0```
+
 This option is another important setting for determining the success of the economy.
 
-Setting this too high will mean the difference in the sell-price to the buy price will be so high that players wont want to interact with the economy. On the other hand, setting this too low will mean players can make money if the price changes only a slight amount. This is good on very large servers but most of the time on small servers this change in price is caused by the person making profit of it. This is exploitation but can be limited by increasing this setting. This option should be increased for the same reasons the 'time-period' setting should be increased (see above).
+Setting this too high will mean the difference in the sell-price to the buy price will be so high that players wont want to interact with the economy. On the other hand, setting this too low will mean players can make money if the price changes only a slight amount. This is good on very large servers but most of the time on small servers this change in price is caused by the person making profit off it. This is exploitation but can be limited by increasing this setting. This option should be increased for the same reasons the 'time-period' setting should be increased (see above).
 
-Additonally, this option is linked to the `sell-price-difference-variation` veraibles (see below). As the ending value for sell-price difference variation. 
+Additionally, this option is linked to the `sell-price-difference-variation` variables (see below). As the ending value for sell-price difference variation. 
 
 #### ```max-volatility: <Double> | min-volatility: <Double>```
 
@@ -178,17 +212,19 @@ Maximum volatility is the maximum percentage change in price per time-period.
 
 Minimum volatility is the minimum percentage change in price per time-period.
 
+Default: ```0.5``` | ```0.05```
+
 These are some of most important values for determining the success of the economy. 
 
-Setting these values to high can lead to exploitation as prices change faster than other players/the general market can react and thefore players can mass-sell/buy items to push the prices quickly in certain directions.
+Setting these values to high can lead to exploitation as prices change faster than other players/the general market can react and therefore players can mass-sell/buy items to push the prices quickly in certain directions.
 
-To fix this its a good idea to keep your volatlity settings generally quite low. 
+To fix this its a good idea to keep your volatility settings generally quite low. 
 
 This option should be decreased for the same reasons the 'time-period' setting should be increased (see above).
 
-Minimum volatility is an option because it forces the algorithm to choose a direction for that time period but a value of over a (1/10) of the maximum volaitlity is not recommended. 
+Minimum volatility is an option because it forces the algorithm to choose a direction for that time period but a value of over a (1/10) of the maximum volatility is not recommended. 
 
-The equation used for determing prices is as follows:
+The equation used for determining prices is as follows:
 
 ```x = data-selection-buys-value```
 
@@ -196,23 +232,25 @@ The equation used for determing prices is as follows:
 
 If x is greater than y:
 
-```new-price = old-price + old-price * maximum-volatilty% * (x(x+y)) + old-price * minimum-volatility%```
+```new-price = old-price + old-price * maximum-volatility% * (x(x+y)) + old-price * minimum-volatility%```
 
 If y is greater than x:
 
-```new-price = old-price + old-price * maximum-volatilty% * (y(x+y)) + old-price * minimum-volatility%```
+```new-price = old-price + old-price * maximum-volatility% * (y(x+y)) + old-price * minimum-volatility%```
 
 ##  Data Selection Settings
 
 #### ```data-selection-m: <Double> | data-selection-z: <Double> | data-selection-c: <Double>```
 
-These values create the data-selection-algorithm Auto-Tune uses to prioritise recent data.
+These values create the data-selection-algorithm Auto-Tune uses to prioritize recent data.
 
-They form themselves into the equation y=m(x^z)+c.
+Default: ```0.05``` | ```1.75``` | ```0.55```
 
-When setting your data selection algorithim use a site such as [Desmos](https://www.desmos.com/calculator).
+They form themselves into the function ```f(x)=m(x^z)+c```
 
-When m = 0.05, z = 1.75, c = 0.55, data is proritised as follows:
+When setting your data selection algorithm use a site such as [Desmos](https://www.desmos.com/calculator).
+
+When m = 0.05, z = 1.75, c = 0.55, data is prioritized as follows:
 
 - ##### Time Period (t-1): 
     - x = 0, y = 0.550 (Rounds to 1, (t-1) is counted once)
@@ -229,30 +267,36 @@ When m = 0.05, z = 1.75, c = 0.55, data is proritised as follows:
     - x = 9, y = 2.888 (Rounds to 3, (t-3) is counted once)
     - x = 10, y = 3.36 (Rounds to 3, (t-3) is counted twice)
 
-This makes recent data play a larer role with determining new prices whilst still factoring in old buy/sells.
+This makes recent data play a larger role with determining new prices whilst still factoring in old buy/sells.
 
 
-##  Other Econonomy Settings
+##  Other Economy Settings
 
 #### ```update-prices-threshold: <Integer>```
 
 Minimum players needed, to be online, for prices to update.
 
+Default: ```1```
+
 This is linked to 'ignore-afk' (see below).
 
-Setting this to 0 will lead to prices updating when no players are online. This makes no sense as its gauranteed that no players are interacting with the economy. 
+Setting this to 0 will lead to prices updating when no players are online. This makes no sense as its guaranteed that no players are interacting with the economy. 
 
-Larger servers can set this higher than 1. If you consistently get players setting this higher can mean in times in low activity prices dont change. Which limits exploitation.
+Larger servers can set this higher than 1. If you consistently get players setting this higher can mean in times in low activity prices don't change. Which limits exploitation.
 
 #### ```currency-symbol: <String>```
 
 The symbol that appears before all currency.
+
+Default: ```'$'```
 
 This is purely cosmetic, and is most likely determined by your servers country (if it has one).
 
 #### ```sell-price-difference-variation-enabled: <Boolean> | sell-price-difference-variation-start: <Double>```
 
 Enable sell price difference variation to ease out sell price variation
+
+Default: ```true``` | ```30.0```
 
 This is linked to 'sell-price-difference' (see above).
 
@@ -262,65 +306,51 @@ The 'sell-price-difference-variation-enabled' setting means the global default s
 
 Options for configuring the time it takes to reach the default sell-price-difference setting from the 'sell-price-difference-variation-start' settings.
 
+Default: ```43200``` | ```30```
+
 The 'sell-price-variation-time-period' setting determines the time in minutes until the sell-price-difference reaches the value set by 'sell-price-difference'.
 
 The 'sell-price-variation-update-period' setting determines the update rate for the sell-price-difference-variation in minutes. Theres no point changing this unless you drastically change the 'sell-price-variation-time-period' setting.
 
-#### ```inflation-enabled: <Boolean>```
+#### ```interest-rate: <Double>```
 
-Enable forced inflation in the economy.
+The global interest rate for loans.
 
-This is linked to the 'inflation-method', 'dynamic-inflation-time-period', 'dynamic-inflation-value' and 'static-inflation-value' values (see below).
-
-A level of inflation in the economy is a good thing. It means players will be tempted to buy items to take advantge of the general increases in price in the future. It essentially means players will "buy-it-now" instead of waiting.
-
-It also helps to "level-out" the economy as the value of money falls, rich players lose out which balances the economy for poorer players.
-
-#### ```inflation-method: <String>```
-
-The way inflation is implemented.
-
-Inflation method can be 'Dynamic', 'Static' or 'Mixed'.
-
-The dynamic method increases the prices of items in the economy by a percentage each time period. Defined by the settings, 'dynamic-inflation-time-period' and 'dynamic-inflation-value'.
-
-The static method adds extra values to buys essentially weighting them each time period. Defined by the setting, 'static-inflation-value'.
-
-The mixed method combines both methods.
-
-To turn off inflation set 'inflation-enabled' to false.
-
-#### ```dynamic-inflation-time-period: <Integer> | dynamic-inflation-value: <Double> | static-inflation-value: <Double>```
-
-The values for the inflation settings, see 'inflation-method-above'.
-
-The 'dynamic-inflation-time-period' is the update rate of dynamic inflation. Item prices will be increased by 'dynamic-inflation-valiue'% every 'dynamic-inflation-time-period' ticks.
-
-The 'dynamic-inflation-value' setting is the percentage change in item prices each 'dynamic-inflation-time-period'.
-
-The 'static-inflation-value' setting is the percentage increase in buys when calculating new prices.
-
-#### ```intrest-rate: <Double>```
-
-The global intrest rate for loans.
+Default: ```0.025```
 
 This setting is linked to 'interest-rate-update-period'.
 
-The intrest rate defines the percentage increases in loans value per 'interest-rate-update-period'. Set this higher to reduce the exploitability of loaning. Set this lower to let players loan more without having to pay back.
+The interest rate defines the percentage increases in loans value per 'interest-rate-update-period'. Set this higher to reduce the exploit-ability of loaning. Set this lower to let players loan more without having to pay back.
+
+#### ```interest-rate-update-period: <Integer>```
+
+Time period in ticks between updates of the interest rate for users loans.
+
+Default: ```1200```
+
+This setting should be used in unison with the interest rate setting to determine a good rate of interest per unit of time for your server. For most servers, however, default settings should be fine. 
+
+If you find players are loaning to much lower this setting or increase the 'interest-rate' setting, if you want to encourage loaning do the opposite.
 
 #### ```disable-max-buys-sells: <Boolean>```
 
 Disable the max-buy/max-sells for items.
 
+Default: ```false```
+
 This shouldn't be set to true unless your server is very large and you know what your doing.
+
+ If this is enabled, it is likely to lead to exploitation on servers with under 10/20 concurrent players
 
 #### ```max-debt-value: <Double>```
 
 Lowest balance a player can have including loans.
 
-For example if a player has $3000 and this is set to 1000 a player will can take out a loan up to $2000.
+Default: ```1000.0```
 
-Set this higher to reduce exploitability by creating a larger ratio between their own balance and their loans.
+For example if a player has $3,000 and this is set to 1000 a player can take out a loan up to $2,000.
+
+Set this higher to reduce exploit-ability by creating a larger ratio between their own balance and their loans.
 
 This also stops players taking out early loans and not paying them back.
 
@@ -328,9 +358,11 @@ This also stops players taking out early loans and not paying them back.
 
 The percentage value to decrease items sold with enchantments.
 
+Default: ```50.0```
+
 Enchantments have low liquidity to a general limiter on selling is good to protect your economy. 
 
-Stacked enchantments etc. can become very expensive so a number between 25 and 50 is usually fine.
+Stacked enchantments etc. can become very expensive so a number between 30 and 60 is usually fine.
 
 This doesn't affect the buy-price.
 
@@ -338,25 +370,25 @@ This doesn't affect the buy-price.
 
 The percentage value to decrease items sold with a loss in durability.
 
-Items have low liquidity so an additional general limiter on items that are damaged helps reduce explotation.
+Default: ```10.0```
+
+Items have low liquidity so an additional general limiter on items that are damaged helps reduce exploitation.
 
 A value between 5 and 15 is good.
 
 ##  Other Settings
 
-#### ```durability-limiter: <Boolean>```
+#### ```debug-enabled: <Boolean>```
 
-Enable or disable debug-mode on Auto-Tune.
+Enable debug mode for more info on what the plugin is doing.
 
-This shows more messages than normal into the console, but it is not much more.
-
-If you are experiencing issues you could try running Auto-Tune in this mode before reporting a bug.
-
-If you would like to see more of what Auto-Tune is doing turn this to true.
+Default: ```false```
 
 #### ```ignore-afk: <Boolean>```
 
-Ignore AFK players in price calulcations/online checks.
+Ignore AFK players in price calculations/online checks.
+
+Default: ```true```
 
 Turning this on will mean the price will only update when there's a player that is not AFK.
 
@@ -365,6 +397,8 @@ This only applies to Essentials AFK and you must have Essentials installed for t
 #### ```checksum-header-bypass: <Boolean>```
 
 Disable ChecksumHeaderBypass if you have issues with data retrieval or corruption.
+
+Default: ```true```
 
 Auto-Tune can help recover your data if it has become corrupted more easily if this is off.
 
@@ -376,9 +410,11 @@ If this setting is set to false, if your data is corrupted it will show an error
 
 Enable the Auto-Tune tutorial for players. 
 
+Default: ```true```
+
 You can keep this on and only set this for certain players by setting the permission 'at.tutorial'.
 
-Its generally recommened to keep this on as Auto-Tune can be quite confusing for new players on servers.
+It's generally recommended to keep this on as Auto-Tune can be quite confusing for new players on servers.
 
 All messages are configurable in messages.yml.
 
@@ -386,13 +422,17 @@ All messages are configurable in messages.yml.
 
 Time in seconds between tutorial messages.
 
-A value of around 250-500 should be fine. Setting this to low can be annoying.
+Default: ```325```
+
+A value of around 250-500 should be fine. Setting this too low can be annoying.
 
 #### ```data-location: <String>```
 
 The storage location of Auto-Tune's data.db file. 
 
-By default it is stored where all other files are stored ('plugins/Auto-Tune/').
+Default: ```'plugins/Auto-Tune/'```
+
+By default it is stored where all other files are stored.
 
 #### ```data-transactions: <Boolean>```
 
@@ -400,12 +440,25 @@ Enable or disable data-transactions.
 
 This will result in much larger file sizes and additional transaction files but more stability and improved data-protection.
 
+Default: ```false```
+
 This is off by default as the default data protection will be fine for most servers.
 
 #### ```read-from-csv: <Boolean>```
 
-Read initial price data from trade.csv.
+Read initial price data and buys/sells from trade.csv
 
-If your upgrading from a version before the 0.13.0 release or simply want to transfer the prices from one server to another, you can set this to true and put a copy of trade.csv in the web folder. This will make Auto-Tune read its prices from your trade.csv file instead allowing you to easily export and import pricing data.
+Default: ```false```
 
-Turn this off once you are finished importing prices.
+If your upgrading from a version before the 0.13.0 release or simply want to transfer the prices from one server to another, you can set this to true and replace the trade.csv file in the web folder. This will make Auto-Tune read its prices from your trade.csv file instead allowing you to easily export and import pricing data.
+
+Instructions: 
+- Stop server
+- Set this to true
+- Delete data.db 
+- Import your trade.csv
+- Start the server
+- Set this to false
+- Restart server
+
+Make sure to turn this off once you are finished importing prices.

@@ -1,4 +1,4 @@
-These are Auto-Tune's permssions.
+These are Auto-Tune's permissions.
 
 ### - `at.autosell:`
 

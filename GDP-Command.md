@@ -2,11 +2,11 @@
 
 The `/gdp` command allows players to view some of the servers economy info not normally available.
 
-This is useful as it can promote intrest in the economy and allows players to actively view the growth/changes in the economy.
+This is useful as it can promote interest in the economy and allows players to actively view the growth/changes in the economy.
 
-Running /gdp will bring up a GUI outlining the differnt data collected by Auto-Tune.
+Running /gdp will bring up a GUI outlining data about your economy.
 
-You can also view historical GDP data using `/trade`.
+You can also view historical GDP data using `/trade` on the web server.
 
 This commands permission node is `at.gdp`.
 
@@ -18,7 +18,7 @@ Configuration options for this are available in [Configuration](https://github.c
 
 GDP is the average price for a each 'transaction' added together, where a transaction is the `average buy/sell price * amount`.
 
-Each buy/sell adds `(1/2)(price*amount)` to the global GDP.
+Each buy/sell adds `(1/2)*(price*amount)` to the global GDP.
 
 GDP per capita is the `GDP/total-player-count`.
 
@@ -38,7 +38,7 @@ Debt per capita is `Debt/total-player-count`.
 
 #### `Loss`
 
-Loss is all money leaving the economy. Through intrest, sell-price-difference or anything else.
+Loss is all money leaving the economy. Through interest, sell-price-difference or anything else.
 
 Loss per capita is `Loss/total-player-count`.
 

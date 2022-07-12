@@ -2,29 +2,31 @@
 
 > These are Auto-Tune's permissions.
 
-## - `autotune.admin:`
+## - `autotune.admin`
 
     Allow the user to run admin commands such as /shop update and /shop reload.
 
-## - `autotune.autosell:`
+    default: false
+
+## - `autotune.autosell`
 
     Open the auto-sell GUI and use automatic selling.
 
     default: true
 
-## - `autotune.loan:`
+## - `autotune.loan`
 
     Loan money from the bank and view loans.
 
     default: true
 
-## - `autotune.sell:`
+## - `autotune.sell`
 
     Open the sell GUI and sell items.
 
     default: true
 
-## - `autotune.shop:`
+## - `autotune.shop`
 
     Open the GUI shop to buy/sell items.
 

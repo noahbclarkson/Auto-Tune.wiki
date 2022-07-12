@@ -2,6 +2,10 @@
 
 > These are Auto-Tune's permissions.
 
+## - `autotune.admin:`
+
+    Allow the user to run admin commands such as /shop update and /shop reload.
+
 ## - `autotune.autosell:`
 
     Open the auto-sell GUI and use automatic selling.
